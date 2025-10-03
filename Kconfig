@@ -1,3 +1,8 @@
 menu "Zephyr"
 source "Kconfig.zephyr"
 endmenu
+
+config TIMER_INTERVAL
+    int
+    default 5000
+
