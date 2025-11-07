@@ -1,3 +1,36 @@
-menu "Zephyr"
+config NET_SAMPLE_SNTP_SERVER_ADDRESS
+	string "SNTP server address"
+	default "pool.ntp.org"
+
+config NET_SAMPLE_SNTP_SERVER_PORT
+	int "SNTP server port"
+	default 123
+
+config NET_SAMPLE_SNTP_SERVER_TIMEOUT_MS
+	int "Duration to wait for response"
+	default 2000
+
+config APP_SNTP_PERIOD_SEC
+	int "SNTP sync period (seconds)"
+	default 30
+	range 1 86400
+
+config APP_SNTP_TIMEOUT_MS
+	int "SNTP query timeout (ms)"
+	default 3000
+	range 100 60000
+
+config ZBUS_MSG_SUBSCRIBER_SAMPLE
+    bool "Force selection of heap listener configurations"
+    default y
+    select SYS_HEAP_LISTENER
+    select SYS_HEAP_RUNTIME_STATS
+
+config ZBUS_MSG_SUBSCRIBER_SAMPLE_ISOLATED_BUF_POOL_SIZE
+	int "Set size of the isolated pool"
+	default 32
+	depends on ZBUS_MSG_SUBSCRIBER_NET_BUF_POOL_ISOLATION
+
+
 source "Kconfig.zephyr"
-endmenu
+
